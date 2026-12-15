@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.zip
+tests
+scripts/output
+.local-mongo
+uploads
+uploads-private
+enterprise-enquiries.json
+coverage
+.git

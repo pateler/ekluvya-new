@@ -1,0 +1,40 @@
+/* Print view of the parent report: light paper colours whatever the theme, and no app frame. */
+@media print {
+  :root:has(.parent-print) {
+    --ek-canvas: white;
+    --ek-surface: white;
+    --ek-surface-2: whitesmoke;
+    --ek-line: gainsboro;
+    --ek-ink: black;
+    --ek-muted: dimgray;
+    --ek-accent-soft: whitesmoke;
+    --ek-success: darkgreen;
+    --ek-success-soft: whitesmoke;
+    --ek-warning: saddlebrown;
+    --ek-warning-soft: whitesmoke;
+  }
+
+  body:has(.parent-print) header,
+  body:has(.parent-print) nav,
+  body:has(.parent-print) aside,
+  body:has(.parent-print) footer {
+    display: none !important;
+  }
+
+  /* The sidebar is gone on paper, so the content takes the full width. */
+  body:has(.parent-print) .ek-content {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .parent-print * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .parent-print section,
+  .parent-print figure {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

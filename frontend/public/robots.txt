@@ -1,0 +1,20 @@
+# Ekluvya — https://ekluvya.guru
+User-agent: *
+Allow: /
+
+# Admin, internal reporting, API and transactional flows — no crawl value.
+Disallow: /admin/
+Disallow: /school-admin
+Disallow: /api/
+Disallow: /payment
+Disallow: /payment-status
+Disallow: /auth/callback
+Disallow: /watch/
+
+# Personalised pages (dashboard, profile, settings, notes, reports,
+# community, learning-path, subscription, continue-watching) are intentionally
+# NOT disallowed — they carry <meta name="robots" content="noindex"> so Google
+# crawls them, sees the directive, and excludes them cleanly.
+# Never disallow /static/ — Googlebot needs the JS/CSS to render the app.
+
+Sitemap: https://ekluvya.guru/sitemap.xml

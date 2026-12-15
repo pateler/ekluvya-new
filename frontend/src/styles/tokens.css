@@ -1,0 +1,458 @@
+@import 'tailwindcss';
+
+@custom-variant dark {
+  &:is([data-theme='dark'] *) {
+    @slot;
+  }
+  &:is(.dark *) {
+    @slot;
+  }
+}
+
+@theme {
+  /* Every colour is a token from below (no literals). Opacity modifiers (border-primary/20) use color-mix. */
+  --color-canvas: var(--ek-canvas);
+  --color-surface: var(--ek-surface);
+  --color-surface-2: var(--ek-surface-2);
+  --color-surface-bg: var(--ek-canvas);
+  --color-surface-muted: var(--ek-surface-2);
+  --color-line: var(--ek-line);
+  --color-ink: var(--ek-ink);
+  --color-ink-muted: var(--ek-muted);
+  --color-muted: var(--ek-muted);
+  --color-on-accent: var(--ek-on-accent);
+  --color-on-media: var(--ek-on-media);
+  --color-media: var(--ek-media);
+  --color-plate: var(--ek-plate);
+  --color-accent: var(--ek-accent);
+  --color-accent-hover: var(--ek-accent-hover);
+  --color-accent-vivid: var(--ek-accent-vivid);
+  --color-accent-soft: var(--ek-accent-soft);
+  --color-accent-tint: var(--ek-accent-soft);
+  --color-indigo: var(--ek-indigo);
+  --color-indigo-soft: var(--ek-indigo-soft);
+  --color-teal: var(--ek-teal);
+  --color-teal-soft: var(--ek-teal-soft);
+  --color-success: var(--ek-success);
+  --color-success-soft: var(--ek-success-soft);
+  --color-warning: var(--ek-warning);
+  --color-warning-soft: var(--ek-warning-soft);
+  --color-danger: var(--ek-danger);
+  --color-danger-soft: var(--ek-danger-soft);
+  --color-track-1: var(--ek-track-1);
+  --color-track-2: var(--ek-track-2);
+  --color-track-3: var(--ek-track-3);
+  --color-track-4: var(--ek-track-4);
+  --color-track-5: var(--ek-track-5);
+  --color-track-6: var(--ek-track-6);
+  --color-track-7: var(--ek-track-7);
+  --color-primary: var(--ek-accent);
+  --color-primary-hover: var(--ek-accent-hover);
+  --color-primary-tint: var(--ek-accent-soft);
+  --color-brand-magenta: var(--ek-accent);
+  --color-brand-coral: var(--ek-accent-vivid);
+  --color-brand-orange: var(--ek-accent-vivid);
+  --color-borderc: var(--ek-line);
+  --color-scrim: var(--ek-scrim);
+
+  --font-sans: Poppins, system-ui, sans-serif;
+
+  --radius-card: var(--ek-radius-md);
+  --radius-pill: 9999px;
+
+  --shadow-1: var(--ek-shadow-1);
+  --shadow-2: var(--ek-shadow-2);
+  --shadow-3: var(--ek-shadow-3);
+  --shadow-card: var(--ek-shadow-2);
+  --shadow-elevated: var(--ek-shadow-3);
+
+  --spacing-rail: var(--ek-rail);
+  --spacing-tracks: var(--ek-tracks);
+  --spacing-topbar: var(--ek-topbar);
+  --spacing-tap: 44px;
+
+  --min-height-tap: 44px;
+
+  --min-width-tap: 44px;
+
+  --ease-ek: var(--ek-ease);
+
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 200ms;
+  --transition-duration-slow: 250ms;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility type-display {
+  font-size: var(--text-display);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+@utility type-h2 {
+  font-size: var(--text-h2);
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+@utility type-h3 {
+  font-size: var(--text-h3);
+  line-height: 1.32;
+  font-weight: 600;
+}
+
+@utility eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--ek-muted);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility bg-brand-gradient {
+  /* Legacy gradient helpers, now calm token gradients */
+  background-image: linear-gradient(
+    135deg,
+    var(--ek-accent) 0%,
+    var(--ek-accent-vivid) 100%
+  );
+}
+
+@utility text-brand-gradient {
+  color: var(--ek-accent);
+}
+
+@utility ek-thumb-art {
+  /* Neutral placeholder art for thumbnails (no external images under CSP) */
+  background-image:
+    radial-gradient(
+      120% 90% at 85% 10%,
+      var(--ek-accent-soft) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 80% at 10% 100%,
+      var(--ek-indigo-soft) 0%,
+      transparent 65%
+    ),
+    linear-gradient(135deg, var(--ek-surface-2), var(--ek-line));
+}
+
+@utility ek-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--ek-surface-2) 0%,
+    var(--ek-line) 50%,
+    var(--ek-surface-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: ek-shimmer 1.4s linear infinite;
+}
+
+@layer utilities {
+  /*
+ * Ekluvya design tokens: the ONLY place colours are written as literals.
+ * Spec: docs/design/ekluvya-providers-{light,dark}.jpg. Every text/background pair below passes WCAG 2.1 AA
+ * (4.5:1 text, 3:1 UI) in both themes; values adjusted one step from the brief are marked "AA".
+ * Theme switch: [data-theme="dark"] on <html> (set before paint by index.html; `.dark` kept as an alias).
+ */
+  :root,
+  [data-theme='light'] {
+    color-scheme: light;
+
+    /* Surfaces */
+    --ek-canvas: #f6f4f1;
+    --ek-surface: #ffffff;
+    --ek-surface-2: #faf8f5;
+    --ek-line: #e8e4de;
+    --ek-scrim: rgba(13, 18, 32, 0.48);
+    --ek-media: #1a2033; /* letterbox behind video / thumbnails */
+
+    /* Text */
+    --ek-ink: #1a2033; /* 14.7:1 on canvas */
+    --ek-muted: #5a6378; /* 5.5:1 on canvas */
+    --ek-on-accent: #ffffff; /* 5.2:1 on --ek-accent */
+    --ek-on-media: #ffffff;
+    --ek-plate: #ffffff; /* fixed light plate behind third-party logos */
+
+    /* Accent (coral) */
+    --ek-accent: #c43d1a; /* AA: brief #D9461F is 3.9:1 on canvas; used for text, buttons, active states */
+    --ek-accent-hover: #a93314;
+    --ek-accent-vivid: #d9461f; /* brief value: decorative fills only (progress, rings, journey, bars) */
+    --ek-accent-soft: #fdece6; /* accent text on it: 4.6:1 */
+
+    /* Supporting */
+    --ek-indigo: #4c5bd4;
+    --ek-indigo-soft: #eceefc;
+    --ek-teal: #167c80;
+    --ek-teal-soft: #e3f2f2;
+    --ek-success: #187a4f; /* AA: brief #1E8A5A is 3.9:1 on canvas */
+    --ek-success-soft: #e5f3ec;
+    --ek-warning: #946014; /* AA: brief #B7791F is 3.3:1 on canvas */
+    --ek-warning-soft: #fbf1df;
+    --ek-danger: #c0392b;
+    --ek-danger-soft: #fbe9e7;
+
+    /* Track palette (bars, subject chips, chart series): >= 4.5:1 on canvas */
+    --ek-track-1: #c2410c; /* orange */
+    --ek-track-2: #2563eb; /* blue */
+    --ek-track-3: #15803d; /* green */
+    --ek-track-4: #7c3aed; /* purple */
+    --ek-track-5: #b45309; /* amber */
+    --ek-track-6: #0369a1; /* sky */
+    --ek-track-7: #be185d; /* pink */
+
+    /* Depth: hairline + soft layered shadows in light */
+    --ek-shadow-1:
+      0 1px 2px rgba(26, 32, 51, 0.04), 0 1px 1px rgba(26, 32, 51, 0.03);
+    --ek-shadow-2:
+      0 1px 2px rgba(26, 32, 51, 0.05), 0 8px 24px -12px rgba(26, 32, 51, 0.14);
+    --ek-shadow-3:
+      0 2px 4px rgba(26, 32, 51, 0.06), 0 24px 48px -20px rgba(26, 32, 51, 0.28);
+
+    /* Shape, spacing, motion */
+    --ek-radius-sm: 12px;
+    --ek-radius-md: 16px;
+    --ek-radius-lg: 24px;
+    --ek-rail: 96px;
+    --ek-tracks: 300px;
+    --ek-topbar: 72px;
+    --ek-ease: cubic-bezier(0.2, 0, 0, 1);
+    --ek-fast: 150ms;
+    --ek-base: 200ms;
+    --ek-slow: 250ms;
+
+    /* Fluid type (single family: Poppins) */
+    --text-display: clamp(1.9rem, 3.6vw, 3rem);
+    --text-h2: clamp(1.4rem, 2.3vw, 2.05rem);
+    --text-h3: clamp(1.1rem, 1.5vw, 1.3rem);
+    --text-body: 1rem;
+    --text-sm: 0.875rem;
+    --text-xs: 0.75rem;
+
+    /* Legacy aliases (existing pages/components use these names; F-A1) */
+    --color-primary: var(--ek-accent);
+    --color-primary-hover: var(--ek-accent-hover);
+    --color-primary-tint: var(--ek-accent-soft);
+    --color-accent: var(--ek-accent);
+    --color-accent-hover: var(--ek-accent-hover);
+    --color-accent-tint: var(--ek-accent-soft);
+    --color-brand-magenta: var(--ek-accent);
+    --color-brand-coral: var(--ek-accent-vivid);
+    --color-brand-orange: var(--ek-accent-vivid);
+    --color-bg: var(--ek-canvas);
+    --color-surface: var(--ek-surface);
+    --color-surface-muted: var(--ek-surface-2);
+    --color-border: var(--ek-line);
+    --color-text: var(--ek-ink);
+    --color-text-muted: var(--ek-muted);
+    --color-success: var(--ek-success);
+    --color-warning: var(--ek-warning);
+    --color-error: var(--ek-danger);
+  }
+
+  [data-theme='dark'],
+  .dark {
+    color-scheme: dark;
+
+    --ek-canvas: #0d1220;
+    --ek-surface: #141a2b;
+    --ek-surface-2: #1a2136;
+    --ek-line: #252e47;
+    --ek-scrim: rgba(3, 6, 14, 0.7);
+    --ek-media: #070a12;
+
+    --ek-ink: #e9edf7; /* 15.9:1 on canvas */
+    --ek-muted: #9aa4bc; /* 7.5:1 on canvas */
+    --ek-on-accent: #0d1220; /* AA: white on #FF6B47 is 2.8:1; canvas ink is 6.6:1 */
+    --ek-on-media: #ffffff;
+    --ek-plate: #ffffff; /* fixed light plate behind third-party logos */
+
+    --ek-accent: #ff6b47;
+    --ek-accent-hover: #ff8a6c;
+    --ek-accent-vivid: #ff6b47;
+    --ek-accent-soft: rgba(
+      255,
+      107,
+      71,
+      0.14
+    ); /* accent text on it (over surface): 5.1:1 */
+
+    --ek-indigo: #8b97ff;
+    --ek-indigo-soft: rgba(139, 151, 255, 0.14);
+    --ek-teal: #4fc3c3;
+    --ek-teal-soft: rgba(79, 195, 195, 0.13);
+    --ek-success: #4cc38a;
+    --ek-success-soft: rgba(76, 195, 138, 0.13);
+    --ek-warning: #e0a93b;
+    --ek-warning-soft: rgba(224, 169, 59, 0.13);
+    --ek-danger: #ff7a6b;
+    --ek-danger-soft: rgba(255, 122, 107, 0.13);
+
+    --ek-track-1: #fb923c;
+    --ek-track-2: #60a5fa;
+    --ek-track-3: #4ade80;
+    --ek-track-4: #a78bfa;
+    --ek-track-5: #fbbf24;
+    --ek-track-6: #38bdf8;
+    --ek-track-7: #f472b6;
+
+    /* Border-led depth in dark: shadows nearly invisible, borders carry the structure */
+    --ek-shadow-1: 0 0 0 1px rgba(0, 0, 0, 0);
+    --ek-shadow-2:
+      0 1px 0 rgba(255, 255, 255, 0.02), 0 12px 28px -18px rgba(0, 0, 0, 0.6);
+    --ek-shadow-3: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-family: 'Poppins', system-ui, sans-serif;
+    background-color: var(--ek-canvas);
+    color: var(--ek-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    background-color: var(--ek-canvas);
+    color: var(--ek-ink);
+    line-height: 1.6;
+    transition: background-color var(--ek-base) var(--ek-ease), color var(--ek-base) var(--ek-ease);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ek-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--ek-accent-soft);
+    color: var(--ek-ink);
+  }
+}
+
+@keyframes ek-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes ek-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ek-enter {
+  animation: ek-fade-up var(--ek-slow) var(--ek-ease) both;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--ek-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- AppFrame: sidebar width (0 phone, rail tablet, expanded desktop; the stored choice wins) ---- */
+.ek-frame { --ek-side: 0px; }
+@media (min-width: 768px) { .ek-frame { --ek-side: 96px; } }
+@media (min-width: 1024px) { .ek-frame { --ek-side: 264px; } }
+@media (min-width: 768px) {
+  html[data-sidebar='collapsed'] .ek-frame { --ek-side: 96px; }
+  html[data-sidebar='expanded'] .ek-frame { --ek-side: 264px; }
+  /* focus screens (exam, player) start as the rail whatever is stored */
+  html .ek-frame.ek-frame[data-focus='closed'] { --ek-side: 96px; }
+  html .ek-frame.ek-frame[data-focus='open'] { --ek-side: 264px; }
+}
+.ek-side { width: var(--ek-side); }
+.ek-content { padding-left: var(--ek-side); }
+
+/* One menu markup, two shapes, chosen by the width of its host. */
+.ek-nav-host { container: eknav / inline-size; }
+.ek-wide-only { display: none; }
+.ek-side-head { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px 4px; }
+.ek-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 60px; padding: 4px; font-size: 11px; line-height: 1.25; text-align: center; }
+.ek-subitem { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 2px 4px; font-size: 11px; line-height: 1.25; text-align: center; }
+.ek-group + .ek-group { border-top: 1px solid var(--color-line); }
+@container eknav (min-width: 200px) {
+  .ek-wide-only { display: block; }
+  .ek-rail-only { display: none; }
+  .ek-side-head { flex-direction: row; justify-content: space-between; padding: 16px 12px 4px 16px; }
+  .ek-item { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 44px; padding: 0 16px; font-size: 14px; text-align: left; }
+  .ek-subitem { justify-content: flex-start; padding: 0 16px 0 48px; font-size: 14px; text-align: left; }
+  .ek-group + .ek-group { border-top: 0; }
+}
+
+/* Receipt printing: only the open receipt reaches the page. */
+@media print {
+  body:has(#receipt) * { visibility: hidden; }
+  body:has(#receipt) #receipt, body:has(#receipt) #receipt * { visibility: visible; }
+  body:has(#receipt) #receipt { position: fixed; inset: 0 0 auto 0; }
+}
+
+/* My Learning group: inline in the wide sidebar and the drawer; a flyout panel in the icon rail (Esc / outside click close it). */
+.ek-flyout-title { display: none; }
+@container eknav (max-width: 199.98px) {
+  .ek-flyout:not([data-open]) { display: none; }
+  .ek-flyout {
+    position: fixed; left: calc(var(--ek-side) + 8px); z-index: 60; width: 240px; padding: 8px;
+    border: 1px solid var(--ek-line); border-radius: 16px; background: var(--ek-surface); box-shadow: var(--ek-shadow-2);
+  }
+  .ek-flyout-title { display: block; padding: 8px 12px 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ek-muted); }
+  .ek-flyout .ek-subitem { justify-content: flex-start; min-height: 44px; padding: 0 12px; border-radius: 12px; font-size: 14px; text-align: left; }
+}

@@ -1,0 +1,31 @@
+# dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# test output
+playwright-report/
+test-results/
+blob-report/
+
+# env files (keep the example)
+.env
+.env.*
+!.env.example
+
+# secrets / archives
+*.pem
+*.key
+*.zip
+
+# logs, OS and editor files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

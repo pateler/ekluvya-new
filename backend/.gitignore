@@ -1,0 +1,38 @@
+# dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# env files (keep the example)
+.env
+.env.*
+!.env.example
+
+# secrets / archives
+*.pem
+*.key
+*.zip
+
+# local data (throwaway dev MongoDB, local uploads, script reports)
+.local-mongo/
+uploads/
+uploads-private/
+scripts/output/
+enterprise-enquiries.json
+
+# test reports, logs
+TEST*.xml
+logs/
+*.log
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# dev:local role tokens (in-memory DB only)
+.local-dev-tokens.json

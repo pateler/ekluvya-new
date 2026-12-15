@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F4F1" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1220" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:image" content="https://ekluvya.guru/brand/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://ekluvya.guru/brand/og-image.png" />
+    <!-- Pre-paint sidebar choice + theme (no flash): cookie ek-theme -> localStorage -> system. Kept in sync with src/theme/theme.ts. -->
+    <script>
+      (function(){try{var m=document.cookie.match(/(?:^|;\s*)ek-theme=(light|dark)/);var t=m?m[1]:null;if(!t){var s=localStorage.getItem('ek-theme');if(s==='light'||s==='dark')t=s;}if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var r=document.documentElement;r.setAttribute('data-theme',t);if(t==='dark')r.classList.add('dark');r.style.colorScheme=t;var l=document.cookie.match(/(?:^|;\s*)ek_lang=(en|hi)/);if(l)r.setAttribute('lang',l[1]);var sb=localStorage.getItem('ek-sidebar');if(sb==='expanded'||sb==='collapsed')r.setAttribute('data-sidebar',sb);}catch(e){}})();
+    </script>
+    <!--app-head-->
+  </head>
+  <body class="bg-canvas text-ink font-sans antialiased">
+    <div id="root"><!--app-html--></div>
+    <!--app-state-->
+    <script type="module" src="/src/entry-client.tsx"></script>
+  </body>
+</html>
